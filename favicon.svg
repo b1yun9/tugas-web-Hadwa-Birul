@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0065FF" />
+      <stop offset="100%" stop-color="#0747A6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#favBg)" />
+  <g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 32 24 L 32 34" />
+    <path d="M 32 34 L 18 42" />
+    <path d="M 32 34 L 46 42" />
+  </g>
+  <!-- Gateway -->
+  <circle cx="32" cy="20" r="6" fill="#0C1E35" stroke="#38E1FF" stroke-width="2.5" />
+  <circle cx="32" cy="20" r="2" fill="#36B37E" />
+  <!-- Nodes -->
+  <circle cx="18" cy="44" r="5" fill="#FFFFFF" />
+  <circle cx="32" cy="44" r="5" fill="#FFFFFF" />
+  <circle cx="46" cy="44" r="5" fill="#FFFFFF" />
+  <circle cx="18" cy="44" r="2.5" fill="#0065FF" />
+  <circle cx="32" cy="44" r="2.5" fill="#36B37E" />
+  <circle cx="46" cy="44" r="2.5" fill="#5243AA" />
+</svg>
+

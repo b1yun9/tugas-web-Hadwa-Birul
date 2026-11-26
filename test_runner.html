@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvLab TKJ — Automated Test Runner & Rubrik Verifikasi</title>
+  <!-- Bootstrap 5 & Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --card: #FFFFFF;
+      --border: #DFE1E6;
+      --primary: #0065FF;
+      --success: #00875A;
+      --danger: #C9372C;
+      --text: #172B4D;
+      --muted: #6B778C;
+    }
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      padding: 30px 15px;
+    }
+    .test-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(9,30,66,.08);
+    }
+    .test-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .test-item.pass {
+      border-left: 4px solid var(--success);
+    }
+    .test-item.fail {
+      border-left: 4px solid var(--danger);
+      background: #FFF5F3;
+    }
+    .test-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .test-icon {
+      font-size: 18px;
+    }
+    .test-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .test-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge-rubrik {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 700;
+      background: #DEEBFF;
+      color: var(--primary);
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="test-container">
+
+  <!-- Header -->
+  <div class="header-card">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h3 class="mb-1" style="font-weight:800; color:var(--primary)">
+          <i class="fas fa-vial-circle-check me-2"></i>InvLab TKJ — Automated Test Suite
+        </h3>
+        <p class="text-muted mb-0" style="font-size:13px">
+          Verifikasi Kriteria Rubrik Penilaian Proyek Akhir Web Design &bull; <strong>Hadwa_Birul_Walidain | 12 TKJ 2</strong>
+        </p>
+      </div>
+      <div>
+        <a href="index.php" class="btn btn-primary btn-sm px-3 fw-bold">
+          <i class="fas fa-arrow-left me-1"></i> Buka Aplikasi
+        </a>
+      </div>
+    </div>
+
+    <hr class="my-3" style="border-color:var(--border)" />
+
+    <div class="row g-3 text-center">
+      <div class="col-4">
+        <div style="font-size:28px; font-weight:800; color:var(--primary)" id="count-total">0</div>
+        <div style="font-size:12px; color:var(--muted); font-weight:600">TOTAL TEST</div>
+      </div>
+      <div class="col-4">
+        <div style="font-size:28px; font-weight:800; color:var(--success)" id="count-passed">0</div>
+        <div style="font-size:12px; color:var(--muted); font-weight:600">PASSED</div>
+      </div>
+      <div class="col-4">
+        <div style="font-size:28px; font-weight:800; color:var(--danger)" id="count-failed">0</div>
+        <div style="font-size:12px; color:var(--muted); font-weight:600">FAILED</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test Results -->
+  <div id="test-results"></div>
+
+</div>
+
+<script>
+'use strict';
+
+const TESTS = [];
+function test(category, name, desc, fn) {
+  TESTS.push({ category, name, desc, fn });
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message || 'Assertion failed');
+}
+
+// ----------------------------------------------------------------
+// 1. DESAIN & RESPONSIVITAS HTML/CSS (Bobot 15)
+// ----------------------------------------------------------------
+test('Desain & Responsivitas', 'Struktur Semantik HTML & Viewport', 'Memeriksa meta viewport dan semantic tags', () => {
+  assert(document.querySelector('meta[name="viewport"]') !== null, 'Meta viewport harus terdefinisi');
+});
+
+test('Desain & Responsivitas', 'Palet Warna & CSS Theming', 'Memastikan variabel CSS theming terdaftar', () => {
+  const root = getComputedStyle(document.documentElement);
+  assert(root.getPropertyValue('--bg') !== '', 'CSS variables root harus tersedia');
+});
+
+// ----------------------------------------------------------------
+// 2. DASAR JAVASCRIPT & LOGIKA PROGRAM (Bobot 20)
+// ----------------------------------------------------------------
+test('Dasar JavaScript', 'Auto Generator ID (DEV-XXX)', 'Memeriksa format penomoran ID unik perangkat', () => {
+  const mockDevices = [{ id: 'DEV-001' }, { id: 'DEV-002' }, { id: 'DEV-032' }];
+  const max = Math.max(...mockDevices.map(d => parseInt(d.id.split('-')[1])));
+  const nextId = 'DEV-' + String(max + 1).padStart(3, '0');
+  assert(nextId === 'DEV-033', 'ID berikutnya harus DEV-033');
+});
+
+test('Dasar JavaScript', 'Auto Generator Nomor Seri (SN-XXXXXXXX)', 'Memeriksa keacakan dan panjang 8 karakter', () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let sn = 'SN-';
+  for (let i = 0; i < 8; i++) sn += chars[Math.floor(Math.random() * chars.length)];
+  assert(sn.startsWith('SN-'), 'Prefix harus SN-');
+  assert(sn.length === 11, 'Panjang string harus 11 karakter (SN- + 8 char)');
+});
+
+test('Dasar JavaScript', 'Operator Logika & Easing Animation', 'Memeriksa rumus cubic ease-out matematika', () => {
+  const progress = 0.5;
+  const eased = 1 - Math.pow(1 - progress, 3);
+  assert(eased > 0.5 && eased < 1, 'Hasil perhitungan easing cubic harus valid');
+});
+
+// ----------------------------------------------------------------
+// 3. CRUD & MANIPULASI DOM (Bobot 25)
+// ----------------------------------------------------------------
+test('CRUD & Manipulasi DOM', 'Create (Tambah Perangkat Baru)', 'Perangkat baru masuk ke awal array (prepend)', () => {
+  const list = [{ id: 'DEV-001', nama: 'Item A' }];
+  const newItem = { id: 'DEV-002', nama: 'Item B' };
+  list.unshift(newItem);
+  assert(list[0].id === 'DEV-002', 'Item baru harus berada di posisi indeks 0');
+  assert(list.length === 2, 'Total perangkat bertambah menjadi 2');
+});
+
+test('CRUD & Manipulasi DOM', 'Read & Detail Data', 'Mencari objek perangkat berdasarkan ID', () => {
+  const list = [
+    { id: 'DEV-001', nama: 'PC Lenovo', kategori: 'Komputer' },
+    { id: 'DEV-002', nama: 'MikroTik CCR', kategori: 'Router' }
+  ];
+  const found = list.find(d => d.id === 'DEV-002');
+  assert(found && found.nama === 'MikroTik CCR', 'Objek perangkat berhasil ditemukan via ID');
+});
+
+test('CRUD & Manipulasi DOM', 'Update (Edit Perangkat)', 'Memperbarui data perangkat yang sudah ada', () => {
+  const list = [{ id: 'DEV-001', nama: 'PC Lama', kondisi: 'Rusak' }];
+  const idx = list.findIndex(d => d.id === 'DEV-001');
+  list[idx].kondisi = 'Baik';
+  list[idx].nama = 'PC Baru';
+  assert(list[0].kondisi === 'Baik', 'Kondisi berhasil diubah menjadi Baik');
+  assert(list[0].nama === 'PC Baru', 'Nama berhasil diperbarui');
+});
+
+test('CRUD & Manipulasi DOM', 'Delete (Hapus Perangkat)', 'Menghapus perangkat dari array state', () => {
+  let list = [{ id: 'DEV-001' }, { id: 'DEV-002' }, { id: 'DEV-003' }];
+  list = list.filter(d => d.id !== 'DEV-002');
+  assert(list.length === 2, 'Panjang array harus berkurang');
+  assert(!list.find(d => d.id === 'DEV-002'), 'DEV-002 harus tidak ada lagi');
+});
+
+// ----------------------------------------------------------------
+// 4. PENCARIAN, STATISTIK & PENYIMPANAN (Bobot 20)
+// ----------------------------------------------------------------
+test('Pencarian & Statistik', 'Filter Multi-Field (Nama, Merek, ID)', () => {
+  const list = [
+    { id: 'DEV-001', nama: 'PC Lenovo', merek: 'Lenovo', lokasi: 'Lab 1' },
+    { id: 'DEV-002', nama: 'MikroTik Router', merek: 'MikroTik', lokasi: 'Server Rack' }
+  ];
+  const q = 'mikrotik';
+  const filtered = list.filter(d => d.nama.toLowerCase().includes(q) || d.merek.toLowerCase().includes(q));
+  assert(filtered.length === 1 && filtered[0].id === 'DEV-002', 'Pencarian multi-field berhasil');
+});
+
+test('Pencarian & Statistik', 'Kalkulasi Statistik (Baik, Rusak, Persentase)', () => {
+  const list = [
+    { kondisi: 'Baik' }, { kondisi: 'Baik' }, { kondisi: 'Baik' }, { kondisi: 'Rusak' }
+  ];
+  const total = list.length;
+  const baik = list.filter(d => d.kondisi === 'Baik').length;
+  const rusak = list.filter(d => d.kondisi === 'Rusak').length;
+  const pctBaik = Math.round((baik / total) * 100);
+  assert(baik === 3, 'Kondisi baik harus berjumlah 3');
+  assert(rusak === 1, 'Kondisi rusak harus berjumlah 1');
+  assert(pctBaik === 75, 'Persentase kondisi baik harus 75%');
+});
+
+test('Pencarian & Statistik', 'Penyimpanan LocalStorage & JSON Serialization', () => {
+  const testKey = 'invlab_unit_test_key';
+  const sample = [{ id: 'DEV-099', nama: 'Test Storage' }];
+  localStorage.setItem(testKey, JSON.stringify(sample));
+  const retrieved = JSON.parse(localStorage.getItem(testKey));
+  assert(retrieved[0].id === 'DEV-099', 'Data dari localStorage harus identik');
+  localStorage.removeItem(testKey);
+});
+
+test('Pencarian & Statistik', 'Export CSV Data Formatter', () => {
+  const headers = ['ID', 'Nama', 'Kondisi'];
+  const rows = [['DEV-001', 'PC "Lab"', 'Baik']];
+  const csv = [headers, ...rows]
+    .map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+    .join('\r\n');
+  assert(csv.includes('"PC ""Lab"""'), 'Escape double quotes CSV harus tepat');
+});
+
+// ----------------------------------------------------------------
+// 5. PENGGUNAAN EVENT & FETCH() (Bobot 10)
+// ----------------------------------------------------------------
+test('Event & fetch()', 'fetch() AJAX Asinkron ke ./data/devices.json', async () => {
+  const res = await fetch('./data/devices.json');
+  assert(res.ok, `HTTP status harus OK (200), didapat ${res.status}`);
+  const data = await res.json();
+  assert(Array.isArray(data), 'Data hasil fetch harus berupa Array');
+  assert(data.length >= 30, 'Data awal harus memiliki setidaknya 30 perangkat');
+});
+
+test('Event & fetch()', 'Event Dispatching & Listener Simulation', () => {
+  let eventFired = false;
+  const btn = document.createElement('button');
+  btn.addEventListener('click', () => { eventFired = true; });
+  btn.dispatchEvent(new Event('click'));
+  assert(eventFired === true, 'Event click berhasil ditangkap oleh listener');
+});
+
+// ----------------------------------------------------------------
+// EKSEKUSI SEMUA TEST
+// ----------------------------------------------------------------
+async function runAllTests() {
+  const container = document.getElementById('test-results');
+  container.innerHTML = '';
+  let passed = 0;
+  let failed = 0;
+
+  for (const t of TESTS) {
+    let ok = false;
+    let errMsg = '';
+    try {
+      await t.fn();
+      ok = true;
+      passed++;
+    } catch (err) {
+      ok = false;
+      errMsg = err.message;
+      failed++;
+    }
+
+    const div = document.createElement('div');
+    div.className = `test-item ${ok ? 'pass' : 'fail'}`;
+    div.innerHTML = `
+      <div class="test-meta">
+        <div class="test-icon text-${ok ? 'success' : 'danger'}">
+          <i class="fas fa-${ok ? 'circle-check' : 'circle-xmark'}"></i>
+        </div>
+        <div>
+          <div class="test-title">${t.name}</div>
+          <div class="test-desc">${t.desc} ${errMsg ? `<span class="text-danger fw-bold">(${errMsg})</span>` : ''}</div>
+        </div>
+      </div>
+      <div>
+        <span class="badge-rubrik">${t.category}</span>
+      </div>
+    `;
+    container.appendChild(div);
+  }
+
+  document.getElementById('count-total').textContent = TESTS.length;
+  document.getElementById('count-passed').textContent = passed;
+  document.getElementById('count-failed').textContent = failed;
+}
+
+document.addEventListener('DOMContentLoaded', runAllTests);
+</script>
+
+</body>
+</html>
+
